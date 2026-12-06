@@ -19,14 +19,14 @@ describe('WindDialComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(WindDialComponent);
     component = fixture.componentInstance;
+    fixture.detectChanges();
+
     needle = fixture.debugElement.query(By.css('.needle'));
     lcd0 = fixture.debugElement.query(By.css('.lcd-0'));
     lcd1 = fixture.debugElement.query(By.css('.lcd-1'));
-
-    fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('should render with default values', () => {
     expect(component).toBeTruthy();
     expect(component.direction).toBe(0);
     expect(component.speed).toBe(0);
@@ -37,33 +37,37 @@ describe('WindDialComponent', () => {
   });
 
   it('should update speed when speed changes', () => {
-    component.speed = 37;
+    fixture.componentRef.setInput("speed", 37);
     fixture.detectChanges();
+
+    expect(component.rotate).toBe('rotate(0)');
+    expect(needle.attributes.transform).toBe('rotate(0)');
     expect(lcd1.nativeElement.textContent).toBe('37.0');
   });
 
   it('should update direction when direction changes', () => {
-    component.direction = 37;
-    component.ngOnChanges({ direction: new SimpleChange(0, 37, false) });
+    fixture.componentRef.setInput("direction", 37);
     fixture.detectChanges();
+
     expect(component.rotate).toBe('rotate(37)');
     expect(needle.attributes.transform).toBe('rotate(37)');
     expect(lcd0.nativeElement.textContent).toMatch(/37\.0/);
 
-    component.direction = 0;
-    component.ngOnChanges({ direction: new SimpleChange(37, 0, false) });
+    fixture.componentRef.setInput("direction", 0);
     fixture.detectChanges();
+
     expect(component.rotate).toBe('rotate(0)');
     expect(needle.attributes.transform).toBe('rotate(0)');
     expect(lcd0.nativeElement.textContent).toMatch(/0\.0/);
   });
 
   it('should not update direction for other changes', () => {
-    component.direction = 50;
-    component.rotate = 'rotate(50)';
+    fixture.componentRef.setInput("direction", 50);
     fixture.detectChanges();
-    component.ngOnChanges({ somethingElse: new SimpleChange(75, 60, false) });
+
+    component.ngOnChanges({});
     fixture.detectChanges();
+
     expect(component.rotate).toBe('rotate(50)');
     expect(needle.attributes.transform).toBe('rotate(50)');
     expect(lcd0.nativeElement.textContent).toMatch(/50\.0/);

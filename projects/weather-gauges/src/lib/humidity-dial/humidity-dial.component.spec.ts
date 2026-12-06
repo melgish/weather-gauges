@@ -1,62 +1,76 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
-import { DebugElement, SimpleChange } from '@angular/core';
-import { HumidityDialComponent } from './humidity-dial.component';
+import { type DebugElement } from "@angular/core";
+import { type ComponentFixture, TestBed } from "@angular/core/testing";
+import { By } from "@angular/platform-browser";
+import { HumidityDialComponent } from "./humidity-dial.component";
 
-describe('HumidityDialComponent', () => {
-  let component: HumidityDialComponent;
-  let fixture: ComponentFixture<HumidityDialComponent>;
-  let needle: DebugElement;
-  let lcd: DebugElement;
+describe("HumidityDialComponent", () => {
+	let component: HumidityDialComponent;
+	let fixture: ComponentFixture<HumidityDialComponent>;
+	let needle: DebugElement;
+	let lcd: DebugElement;
 
-  beforeEach(() =>
-    TestBed.configureTestingModule({
-      imports: [HumidityDialComponent],
-    }).compileComponents()
-  );
+	beforeEach(() =>
+		TestBed.configureTestingModule({
+			imports: [HumidityDialComponent],
+		}).compileComponents(),
+	);
 
-  beforeEach(() => {
-    fixture = TestBed.createComponent(HumidityDialComponent);
-    component = fixture.componentInstance;
-    needle = fixture.debugElement.query(By.css('.needle'));
-    lcd = fixture.debugElement.query(By.css('.lcd'));
-
+	beforeEach(() => {
+		fixture = TestBed.createComponent(HumidityDialComponent);
+		component = fixture.componentInstance;
     fixture.detectChanges();
-  });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+		needle = fixture.debugElement.query(By.css(".needle"));
+		lcd = fixture.debugElement.query(By.css(".lcd"));
+	});
+
+
+  it("should render the default humidity", () => {
     expect(component.humidity).toBe(50);
-    expect(component.rotate).toBe('rotate(0)');
-
-    expect(needle.attributes.transform).toBe('rotate(0)');
+    expect(component.rotate).toBe("rotate(0)");
+    expect(needle.attributes.transform).toBe("rotate(0)");
     expect(lcd.nativeElement.textContent).toMatch(/50.*%/);
   });
 
-  it('should update humidity when humidity changes', () => {
-    component.humidity = 37;
-    component.ngOnChanges({ humidity: new SimpleChange(50, 37, false) });
+  it.each([
+    [0, "rotate(-100)"],
+    [37, "rotate(-26)"],
+    [50, "rotate(0)"],
+    [100, "rotate(100)"],
+  ])("should render humidity %i with transform %s", (humidity, transform) => {
+    fixture.componentRef.setInput("humidity", humidity);
     fixture.detectChanges();
 
-    expect(component.rotate).toBe('rotate(-26)');
-    expect(needle.attributes.transform).toBe('rotate(-26)');
-    expect(lcd.nativeElement.textContent).toMatch(/37.*%/);
-
-    component.humidity = 50;
-    component.ngOnChanges({ humidity: new SimpleChange(37, 50, false) });
-    fixture.detectChanges();
-
-    expect(component.rotate).toBe('rotate(0)');
-    expect(needle.attributes.transform).toBe('rotate(0)');
-    expect(lcd.nativeElement.textContent).toMatch(/50.*%/);
+    expect(component.rotate).toBe(transform);
+    expect(needle.attributes.transform).toBe(transform);
+    expect(lcd.nativeElement.textContent).toMatch(
+      new RegExp(`${humidity}.*%`),
+    );
   });
 
-  it('should not update humidity for other changes', () => {
-    component.humidity = 50;
-    component.rotate = 'rotate(0)';
-    fixture.detectChanges();
-    component.ngOnChanges({ somethingElse: new SimpleChange(75, 60, false) });
-    fixture.detectChanges();
-    expect(component.rotate).toBe('rotate(0)');
-  });
+	it("should update humidity when humidity changes", () => {
+    fixture.componentRef.setInput("humidity", 37);
+		fixture.detectChanges();
+
+		expect(component.rotate).toBe("rotate(-26)");
+		expect(needle.attributes.transform).toBe("rotate(-26)");
+		expect(lcd.nativeElement.textContent).toMatch(/37.*%/);
+
+    fixture.componentRef.setInput("humidity", 50);
+		fixture.detectChanges();
+
+		expect(component.rotate).toBe("rotate(0)");
+		expect(needle.attributes.transform).toBe("rotate(0)");
+		expect(lcd.nativeElement.textContent).toMatch(/50.*%/);
+	});
+
+	it("should not update humidity for other changes", () => {
+    fixture.componentRef.setInput("humidity", 50);
+		fixture.detectChanges();
+
+		component.ngOnChanges({ });
+		fixture.detectChanges();
+
+    expect(component.rotate).toBe("rotate(0)");
+	});
 });
