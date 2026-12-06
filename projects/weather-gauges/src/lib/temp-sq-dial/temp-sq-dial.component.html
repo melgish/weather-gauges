@@ -59,25 +59,25 @@
       <!-- going to let angular generate more of this one -->
       <line y1="-50" y2="50" stroke="black" stroke-width=".6"></line>
       <g text-anchor="end">
-        <ng-container *ngFor="let c of celsius">
-          <g attr.transform="translate(0, {{c.shift}})">
-            <use href="#temp-sq-deg-c" y="11.25" />
-            <text x="-12">{{ c.text | number: '2.0-0' }}</text>
-            <text x="-48" font-size="6" transform="translate(0 5)">&deg;C</text>
-            <path d="M0 0 h-8 m8 -4.5 h-4 m4 -4.5 h-4 m4 -4.5 h-4 m4 -4.5 h-4" stroke="black" stroke-width="1" />
-          </g>
-        </ng-container>
+        @for (c of celsius; track $index) {
+        <g attr.transform="translate(0, {{c.shift}})">
+          <use href="#temp-sq-deg-c" y="11.25" />
+          <text x="-12">{{ c.text | number: '2.0-0' }}</text>
+          <text x="-48" font-size="6" transform="translate(0 5)">&deg;C</text>
+          <path d="M0 0 h-8 m8 -4.5 h-4 m4 -4.5 h-4 m4 -4.5 h-4 m4 -4.5 h-4" stroke="black" stroke-width="1" />
+        </g>
+        }
       </g>
       <g text-anchor="start">
-        <ng-container *ngFor="let f of fahrenheit">
-          <g attr.transform="translate(0, {{f.shift}})">
-            <use href="#temp-sq-deg-f" y="12.5" />
-            <text x="12">{{ f.text | number: '2.0-0'}}</text>
-            <path
-              d="M0 0 h8 m-8 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h6 m-6 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4"
-              stroke="black" stroke-width="1" />
-          </g>
-        </ng-container>
+        @for (f of fahrenheit; track $index) {
+        <g attr.transform="translate(0, {{f.shift}})">
+          <use href="#temp-sq-deg-f" y="12.5" />
+          <text x="12">{{ f.text | number: '2.0-0'}}</text>
+          <path
+            d="M0 0 h8 m-8 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h6 m-6 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4"
+            stroke="black" stroke-width="1" />
+        </g>
+        }
       </g>
       <line x1="-44" x2="44" stroke="red" stroke-width=".6"></line>
     </g>

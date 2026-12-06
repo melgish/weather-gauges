@@ -126,13 +126,16 @@
         <circle r="0.75" fill="black"></circle>
       </g>
     </g>
-    <g filter="url(#pressure-in-dial-drop-shadow)" *ngIf="previous">
+
+    @if (previous) {
+    <g filter="url(#pressure-in-dial-drop-shadow)">
       <g class="blue-needle" [attr.transform]="rotPrevious" fill="#00e">
         <circle r="2.5"></circle>
         <path d="M-1 0 L-.3 -40 L.3 -40 L1 0"></path>
         <circle r="0.75" fill="black"></circle>
       </g>
     </g>
+    }
 
     <!-- crystal -->
     <circle r="53" cx="10" cy="10" fill="none" stroke="white" stroke-width="4" opacity=".5"

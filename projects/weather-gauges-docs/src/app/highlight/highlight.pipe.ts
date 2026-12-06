@@ -1,4 +1,4 @@
-import { Pipe, type PipeTransform } from "@angular/core";
+import { inject, Pipe, type PipeTransform } from "@angular/core";
 import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
 import { createHighlighterCore } from "shiki/core";
 import { createOnigurumaEngine } from "shiki/engine/oniguruma";
@@ -21,7 +21,7 @@ const options = {
 	pure: true,
 })
 export class HighlightPipe implements PipeTransform {
-	constructor(private sanitizer: DomSanitizer) {}
+  private sanitizer = inject(DomSanitizer);
 
 	transform(value: string): Promise<SafeHtml> {
 		return new Promise(async (resolve) => {
