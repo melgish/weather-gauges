@@ -1,6 +1,5 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { ClockDialComponent } from './clock-dial.component';
-import { SimpleChange } from '@angular/core';
 
 describe('ClockDialComponent', () => {
   let component: ClockDialComponent;
@@ -22,19 +21,23 @@ describe('ClockDialComponent', () => {
     it('should call updateHands when time is set', () => {
       const now = new Date();
       jest.spyOn(component, 'updateHands');
-      component.time = now;
-      component.ngOnChanges({ time: new SimpleChange(null, now, false) });
+
+      fixture.componentRef.setInput("time", now);
       fixture.detectChanges();
+
       expect(component.updateHands).toHaveBeenCalledWith(now);
     });
 
     it('should not call updateHands if time is not set', () => {
-      const now = new Date();
       jest.spyOn(component, 'updateHands');
-      component.time = null;
-      component.ngOnChanges({ other: new SimpleChange(null, now, false) });
+
+      fixture.componentRef.setInput("time", new Date());
       fixture.detectChanges();
-      expect(component.updateHands).not.toHaveBeenCalled();
+
+      fixture.componentRef.setInput("time", null);
+      fixture.detectChanges();
+
+      expect(component.updateHands).toHaveBeenCalledTimes(1);
     });
   });
 });

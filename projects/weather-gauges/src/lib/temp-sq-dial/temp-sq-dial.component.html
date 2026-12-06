@@ -49,35 +49,39 @@
     <text id="temp-sq-deg-f" x="34" text-anchor="end" font-size="6">&deg;F</text>
 
   </defs>
-  <g transform="translate(50 50)" font-family="tahoma" dominant-baseline="middle" text-anchor="middle" font-size="9" dominant-baseline="middle">
-    <rect x="-48" y="-48" width="96" height="96" ry="3" rx="3" fill="url(#temp-sq-dial-metalic)" filter="url(#temp-sq-dial-drop-shadow)"></rect>
+  <g transform="translate(50 50)" font-family="tahoma" dominant-baseline="middle" text-anchor="middle" font-size="9"
+    dominant-baseline="middle">
+    <rect x="-48" y="-48" width="96" height="96" ry="3" rx="3" fill="url(#temp-sq-dial-metalic)"
+      filter="url(#temp-sq-dial-drop-shadow)"></rect>
     <use href="#temp-sq-dial-vis" fill="url(#temp-sq-vis-gradient)" filter="url(#temp-sq-dial-inner-shadow)"></use>
     <g clip-path="url(#temp-sq-dial-clip)">
       <!-- scale -->
       <!-- going to let angular generate more of this one -->
       <line y1="-50" y2="50" stroke="black" stroke-width=".6"></line>
       <g text-anchor="end">
-        <ng-container *ngFor="let c of celsius; index">
-          <g attr.transform="translate(0, {{c.shift}})">
-            <use href="#temp-sq-deg-c" y="11.25" />
-            <text x="-12">{{ c.text | number: '2.0-0' }}</text>
-            <text x="-48" font-size="6" transform="translate(0 5)">&deg;C</text>
-            <path d="M0 0 h-8 m8 -4.5 h-4 m4 -4.5 h-4 m4 -4.5 h-4 m4 -4.5 h-4" stroke="black" stroke-width="1" />
-          </g>
-        </ng-container>
+        @for (c of celsius; track $index) {
+        <g attr.transform="translate(0, {{c.shift}})">
+          <use href="#temp-sq-deg-c" y="11.25" />
+          <text x="-12">{{ c.text | number: '2.0-0' }}</text>
+          <text x="-48" font-size="6" transform="translate(0 5)">&deg;C</text>
+          <path d="M0 0 h-8 m8 -4.5 h-4 m4 -4.5 h-4 m4 -4.5 h-4 m4 -4.5 h-4" stroke="black" stroke-width="1" />
+        </g>
+        }
       </g>
       <g text-anchor="start">
-        <ng-container *ngFor="let f of fahrenheit">
-          <g attr.transform="translate(0, {{f.shift}})">
-            <use href="#temp-sq-deg-f" y="12.5" />
-            <text x="12">{{ f.text | number: '2.0-0'}}</text>
-            <path d="M0 0 h8 m-8 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h6 m-6 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4"
-              stroke="black" stroke-width="1" />
-          </g>
-        </ng-container>
+        @for (f of fahrenheit; track $index) {
+        <g attr.transform="translate(0, {{f.shift}})">
+          <use href="#temp-sq-deg-f" y="12.5" />
+          <text x="12">{{ f.text | number: '2.0-0'}}</text>
+          <path
+            d="M0 0 h8 m-8 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h6 m-6 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4 m-4 -2.5 h4"
+            stroke="black" stroke-width="1" />
+        </g>
+        }
       </g>
       <line x1="-44" x2="44" stroke="red" stroke-width=".6"></line>
     </g>
-    <use href="#temp-sq-dial-vis" fill="url(#temp-sq-dial-glass-blur)" opacity=".4" stoke="black" stroke-width=".5"></use>
+    <use href="#temp-sq-dial-vis" fill="url(#temp-sq-dial-glass-blur)" opacity=".4" stoke="black" stroke-width=".5">
+    </use>
   </g>
 </svg>

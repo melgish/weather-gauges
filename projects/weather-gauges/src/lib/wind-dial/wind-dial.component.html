@@ -34,15 +34,16 @@
       <circle r="43"></circle>
     </clipPath>
     <clipPath id="wind-dial-face-clip">
-        <circle r="44"></circle>
-      </clipPath>
-    </defs>
+      <circle r="44"></circle>
+    </clipPath>
+  </defs>
   <g transform="translate(50 50)" font-family="tahoma" dominant-baseline="middle" text-anchor="middle" font-size="6">
     <!-- housing -->
     <circle r="48" fill="url(#wind-dial-metalic)" filter="url(#wind-dial-drop-shadow)"></circle>
 
     <!-- face -->
-    <circle r="44" fill="#ffe" fill-opacity="0.6" stroke="black" stroke-width="0.2" stroke-opacity="0.5" filter="url(#wind-dial-inner-shadow)"></circle>
+    <circle r="44" fill="#ffe" fill-opacity="0.6" stroke="black" stroke-width="0.2" stroke-opacity="0.5"
+      filter="url(#wind-dial-inner-shadow)"></circle>
 
     <!-- ticks -->
     <g font-size="8">
@@ -87,14 +88,14 @@
 
     <!-- needle -->
     <g fill="#e00" filter="url(#wind-dial-drop-shadow)" clip-path="url(#wind-dial-face-clip)">
-      <g class="needle" data-bind-attr.transform="rotate">
+      <g class="needle" [attr.transform]="rotate">
         <path d="M -2.5 -44 L 2.5 -44 L .4 -39 L -.4 -39 z"></path>
         <path d="M -2.5 -44 L 2.5 -44 L .4 -39 L -.4 -39 z" transform="translate(0 83)"></path>
       </g>
     </g>
 
     <!-- crystal -->
-    <circle r="53" cx="10" cy="10" fill="none" stroke="white" stroke-width="4" opacity=".5" filter="url(#wind-dial-glass-blur)"
-      clip-path="url(#wind-dial-glass-clip)"></circle>
+    <circle r="53" cx="10" cy="10" fill="none" stroke="white" stroke-width="4" opacity=".5"
+      filter="url(#wind-dial-glass-blur)" clip-path="url(#wind-dial-glass-clip)"></circle>
   </g>
 </svg>

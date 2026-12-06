@@ -19,51 +19,55 @@ describe('PressureInDialComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(PressureInDialComponent);
     component = fixture.componentInstance;
-    // need pressure to be truthy
-    component.previous = 25;
+    // Set pressure value to avoid having to look up blue needle every test.
+    fixture.componentRef.setInput("previous", 29);
     fixture.detectChanges();
+
     redNeedle = fixture.debugElement.query(By.css('.red-needle'));
     blueNeedle = fixture.debugElement.query(By.css('.blue-needle'));
     lcd = fixture.debugElement.query(By.css('.lcd'));
   });
 
-  it('should create', () => {
+  it('should render default values', () => {
     expect(component).toBeTruthy();
+    expect(component.current).toBe(29);
+    expect(component.previous).toBe(29);
+    expect(redNeedle.attributes.transform).toBe("rotate(0)");
+    // while not the default, that is covered next test.
+    expect(blueNeedle.attributes.transform).toBe("rotate(0)");
   });
 
   it('should hide blue needle when there is no previous value', () => {
-    component.previous = false;
+    fixture.componentRef.setInput("previous", false);
     fixture.detectChanges();
+
     expect(fixture.debugElement.query(By.css('.blue-needle'))).toBeNull();
   });
 
   it('should update current pressure when current changes', () => {
-    component.current = 26;
-    component.ngOnChanges({ current: new SimpleChange(26, 29, false) });
+    fixture.componentRef.setInput("current", 29);
     fixture.detectChanges();
 
     expect(component.rotCurrent).toBe('rotate(0)');
     expect(redNeedle.attributes.transform).toBe('rotate(0)');
-    expect(lcd.nativeElement.textContent).toBe('26.00 in');
+    expect(lcd.nativeElement.textContent).toBe('29.00 in');
 
-    component.current = 29;
-    component.ngOnChanges({ current: new SimpleChange(29, 26, false) });
+    fixture.componentRef.setInput("current", 26);
     fixture.detectChanges();
 
     expect(component.rotCurrent).toBe('rotate(-90)');
     expect(redNeedle.attributes.transform).toBe('rotate(-90)');
-    expect(lcd.nativeElement.textContent).toBe('29.00 in');
+    expect(lcd.nativeElement.textContent).toBe('26.00 in');
   });
 
   it('should update previous pressure when previous changes', () => {
-    component.previous = 26;
-    component.ngOnChanges({ previous: new SimpleChange(26, 29, false) });
+    fixture.componentRef.setInput("previous", 29);
     fixture.detectChanges();
 
     expect(component.rotPrevious).toBe('rotate(0)');
     expect(blueNeedle.attributes.transform).toBe('rotate(0)');
 
-    component.previous = 26;
+    fixture.componentRef.setInput("previous", 26);
     component.ngOnChanges({ previous: new SimpleChange(29, 26, false) });
     fixture.detectChanges();
 
@@ -72,14 +76,14 @@ describe('PressureInDialComponent', () => {
   });
 
   it('should not update for other changes', () => {
-    component.current = 29;
-    component.rotCurrent = 'rotate(0)';
-    component.previous = 29;
-    component.rotPrevious = 'rotate(0)';
+    fixture.componentRef.setInput("current", 29);
+    fixture.componentRef.setInput("previous", 26);
     fixture.detectChanges();
-    component.ngOnChanges({ somethingElse: new SimpleChange(20, 60, false) });
+
+    component.ngOnChanges({});
     fixture.detectChanges();
-    expect(component.rotCurrent).toBe('rotate(0)');
-    expect(component.rotPrevious).toBe('rotate(0)');
+
+    expect(redNeedle.attributes.transform).toBe('rotate(0)');
+    expect(blueNeedle.attributes.transform).toBe('rotate(-90)');
   });
 });

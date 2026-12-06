@@ -19,11 +19,11 @@ export class InchesComponent {
   /**
    * Current pressure to display on dial.
    */
-  @Input() current = (Math.random() * 7 + 25).toFixed(2);
+  @Input() current = Math.round(Math.random() * 7 + 25);
   /**
    * Previous pressure to display on dial.
    */
-  @Input() previous = (Math.random() * 7 + 25).toFixed(2);
+  @Input() previous = Math.round(Math.random() * 7 + 25);
   /**
    * Sample HTML to display.
    */

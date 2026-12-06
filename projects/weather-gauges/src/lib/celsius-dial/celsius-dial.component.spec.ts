@@ -1,7 +1,5 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SimpleChange, DebugElement } from '@angular/core';
-// Dependencies used for unit tests are not required for library.
-
+import { type ComponentFixture, TestBed } from '@angular/core/testing';
+import type { DebugElement } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { CelsiusDialComponent } from './celsius-dial.component';
 
@@ -20,32 +18,29 @@ describe('CelsiusDialComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(CelsiusDialComponent);
     component = fixture.componentInstance;
+    fixture.detectChanges();
+
     needle = fixture.debugElement.query(By.css('.needle'));
     lcd = fixture.debugElement.query(By.css('.lcd'));
-
-    fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('should render default temperature', () => {
     expect(component).toBeTruthy();
     expect(component.temperature).toBe(20);
     expect(component.rotate).toBe('rotate(0)');
-
     expect(needle.attributes.transform).toBe('rotate(0)');
     expect(lcd.nativeElement.textContent).toMatch(/20.*C/);
   });
 
   it('should update temperature when temperature changes', () => {
-    component.temperature = 37;
-    component.ngOnChanges({ temperature: new SimpleChange(20, 37, false) });
+    fixture.componentRef.setInput("temperature", 37);
     fixture.detectChanges();
 
     expect(component.rotate).toBe('rotate(34)');
     expect(needle.attributes.transform).toBe('rotate(34)');
     expect(lcd.nativeElement.textContent).toMatch(/37.*C/);
 
-    component.temperature = 20;
-    component.ngOnChanges({ temperature: new SimpleChange(37, 20, false) });
+    fixture.componentRef.setInput("temperature", 20);
     fixture.detectChanges();
 
     expect(component.rotate).toBe('rotate(0)');
@@ -54,11 +49,13 @@ describe('CelsiusDialComponent', () => {
   });
 
   it('should not update temperature for other changes', () => {
-    component.temperature = 20;
-    component.rotate = 'rotate(0)';
+    fixture.componentRef.setInput("temperature", 37);
     fixture.detectChanges();
-    component.ngOnChanges({ somethingElse: new SimpleChange(37, 20, false) });
+
+    component.ngOnChanges({});
     fixture.detectChanges();
-    expect(component.rotate).toBe('rotate(0)');
+
+    expect(component.rotate).toBe('rotate(34)');
+    expect(needle.attributes.transform).toBe('rotate(34)');
   });
 });
